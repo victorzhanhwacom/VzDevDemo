@@ -1,5 +1,6 @@
 // 自動產生，請勿修改。要改標題、說明、標籤或順序，請編輯 projects/<名稱>/info.json
 window.VZ_PREVIEW = "http://localhost:8123/VzDevDemo/"; // 雙擊 index.html 時會轉到這裡，埠號在 settings.json
+window.VZ_OPEN = "tab"; // 開啟 Demo 的方式，在 settings.json 的 openDemo
 window.VZ_DEMOS = [
 Object.assign({ id: "DCIM_TransGloble", size: "42 MB", cover: "projects/DCIM_TransGloble/cover.webp", thumb: "projects/DCIM_TransGloble/thumb.webp" }, {
   "title": "全球人壽DCIM",

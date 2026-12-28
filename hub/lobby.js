@@ -11,7 +11,18 @@
     n.append(...kids);
     return n;
   };
-  const url = d => "play.html?demo=" + encodeURIComponent(d.id);
+  // settings.json 的 openDemo：same 目前頁面、tab 新分頁、window 新視窗。後兩者不顯示播放頁的 header
+  const mode = window.VZ_OPEN || "same";
+  const url = d => "play.html?demo=" + encodeURIComponent(d.id) + (mode === "same" ? "" : "&header=0");
+  function setOpen(a) {
+    if (mode === "same") return;
+    a.target = "_blank";
+    if (mode === "window") a.onclick = e => {
+      if (e.ctrlKey || e.shiftKey || e.metaKey) return;
+      // 被瀏覽器擋下時不攔截，改由 target 開新分頁
+      if (window.open(a.href, "_blank", `popup,width=${screen.availWidth},height=${screen.availHeight}`)) e.preventDefault();
+    };
+  }
 
   const layers = $("stage").children;
   const cards = new Map();
@@ -55,6 +66,7 @@
     const a = el("a", { className: "card", href: url(d) }, pic,
       el("b", { textContent: d.title }),
       el("small", { textContent: (d.tags || []).join("、") }));
+    setOpen(a);
     a.onpointerenter = e => { if (e.pointerType === "mouse") timer = setTimeout(select, HOVER_DELAY, d); };
     a.onpointerleave = () => clearTimeout(timer);
     a.onfocus = () => select(d);
@@ -62,6 +74,7 @@
     return el("li", {}, a);
   }
 
+  setOpen($("open"));
   const items = demos.map(card);
   $("shelf").append(...items);
   $("count").textContent = demos.length;

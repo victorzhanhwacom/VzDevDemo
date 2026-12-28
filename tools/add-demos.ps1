@@ -62,6 +62,13 @@ function Get-SizeText($dir) {
 # ---------- projects/<id>/info.json（只動需要的欄位，保留手寫內容與排版） ----------
 function ConvertTo-JsText($s) { '"' + $s.Replace('\', '\\').Replace('"', '\"').Replace("`r", '').Replace("`n", '\n').Replace("`t", ' ') + '"' }
 
+function Read-Settings {
+    # settings.json 可以寫 // 註解：解析前先移除，字串裡的 // 不受影響
+    $text = [regex]::Replace([IO.File]::ReadAllText($SettingsFile), '"(?:\\.|[^"\\])*"|//[^\r\n]*', {
+        param($m) if ($m.Value[0] -eq '"') { $m.Value } else { '' } })
+    ConvertFrom-Json $text
+}
+
 function Get-InfoPath($id) { Join-Path (Join-Path $Projects $id) 'info.json' }
 
 function Read-Info($file) {
@@ -79,7 +86,7 @@ function New-Info($id, $title) {
     # 說明文字與標籤的預設值來自 settings.json 的 defaults
     $summary = ''; $graphics = ''; $tags = @()
     try {
-        $def = (ConvertFrom-Json ([IO.File]::ReadAllText($SettingsFile))).defaults
+        $def = (Read-Settings).defaults
         $summary = "$($def.summary)"; $graphics = "$($def.graphics)"
         $tags = @($def.tags | Where-Object { $_ } | ForEach-Object { ConvertTo-JsText "$_" })
     }
@@ -123,8 +130,14 @@ function Update-Info($id, $apis) {
 
 function Get-PreviewPort {
     # settings.json 的 previewPort；沒有設定或無效時用 8123
-    try { $port = [int](ConvertFrom-Json ([IO.File]::ReadAllText($SettingsFile))).previewPort } catch { $port = 0 }
+    try { $port = [int](Read-Settings).previewPort } catch { $port = 0 }
     if ($port -ge 1024 -and $port -le 65535) { $port } else { 8123 }
+}
+
+function Get-OpenMode {
+    # settings.json 的 openDemo：same（目前頁面）、tab（新分頁）、window（新視窗）
+    try { $mode = "$((Read-Settings).openDemo)".Trim().ToLowerInvariant() } catch { $mode = '' }
+    if ('tab', 'window' -contains $mode) { $mode } else { 'same' }
 }
 
 function Get-SitePrefix { '/' + (ConvertTo-Id (Split-Path $Root -Leaf)) + '/' }   # 與 GitHub Pages 的子路徑相同
@@ -194,6 +207,7 @@ function Update-Site {
     $sorted = @($entries | Sort-Object @{ Expression = 'Order'; Descending = $true }, Id)
     $js = "// 自動產生，請勿修改。要改標題、說明、標籤或順序，請編輯 projects/<名稱>/info.json`n" +
         "window.VZ_PREVIEW = `"$(Get-PreviewUrl)`"; // 雙擊 index.html 時會轉到這裡，埠號在 settings.json`n" +
+        "window.VZ_OPEN = `"$(Get-OpenMode)`"; // 開啟 Demo 的方式，在 settings.json 的 openDemo`n" +
         "window.VZ_DEMOS = [`n" + (($sorted | ForEach-Object { $_.Js }) -join ",`n") + "`n];`n"
     $before = ''
     if (Test-Path -LiteralPath $ListJs) { $before = [IO.File]::ReadAllText($ListJs) }
@@ -206,7 +220,7 @@ function Wait-Change($watcher, $seconds) {
     while ((Get-Date) -lt $end) {
         $e = $watcher.WaitForChanged([IO.WatcherChangeTypes]::All, [int][Math]::Max(1, ($end - (Get-Date)).TotalMilliseconds))
         if ($e.TimedOut) { return }
-        if ($e.Name -match '^(Inbox|projects|demos|settings\.json)([\\/]|$)' -and $e.Name -notmatch 'log\.txt$') { Start-Sleep -Milliseconds 400; return }
+        if ($e.Name -match '^(Inbox|projects|demos|tools|settings\.json)([\\/]|$)' -and $e.Name -notmatch 'log\.txt$') { Start-Sleep -Milliseconds 400; return }
     }
 }
 
@@ -534,11 +548,27 @@ if ($Watch) {
     }
     $exe = (Get-Process -Id $PID).Path
     $tried = ''
+    $codeTime = { (Get-ChildItem -LiteralPath $PSScriptRoot -File | Measure-Object LastWriteTimeUtc -Maximum).Maximum }
+    $loaded = & $codeTime
     Say ''
     Say '  自動偵測中。把 Unity build 丟進 Inbox 即可。關閉這個視窗就會停止。' 'White'
     while (-not (Test-Path -LiteralPath $stopFile)) {
         $now = ''
         try { $now = Get-Snapshot } catch { $now = 'busy' }
+        if ((& $codeTime) -ne $loaded) {
+            # 工具本身更新了：換成新版繼續執行
+            Say '  工具已更新，重新啟動…'
+            Start-Sleep -Seconds 3
+            if ($server) { $server.Dispose() }
+            $only.Dispose()
+            if ($startup -and (Test-Path -LiteralPath $startup)) { Start-Process -FilePath $startup }
+            else {
+                $again = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$self`"", '-Watch')
+                if ($Browser) { $again += '-Browser', $Browser }
+                Start-Process -FilePath $exe -ArgumentList $again
+            }
+            exit
+        }
         Sync-Preview
         # projects/ 有修改就重新彙整
         $problem = ''

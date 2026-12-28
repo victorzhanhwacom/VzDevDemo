@@ -1,6 +1,7 @@
 /* 播放頁：用 iframe 載入 demos/<id>/index.html，不修改 Unity 輸出的任何檔案 */
 (() => {
-  const id = new URLSearchParams(location.search).get("demo");
+  const query = new URLSearchParams(location.search);
+  const id = query.get("demo");
   const demo = (window.VZ_DEMOS || []).find(d => d.id === id);
 
   function fail(title, text) {
@@ -13,6 +14,7 @@
     document.body.append(box);
   }
 
+  document.querySelector("header").hidden = query.get("header") === "0"; // 從新分頁或新視窗開啟時不顯示
   if (!demo) return fail("找不到這個 Demo", "連結可能已經更改，請從大廳重新選擇。");
   document.title = demo.title + " | VzDevDemo";
   document.getElementById("name").textContent = demo.title;
@@ -42,6 +44,19 @@
     };
   }
 
+  /* 有些瀏覽器不允許註冊 ServiceWorker，Unity loader 會把它當成啟動錯誤，場景已經在跑，載入條卻不會消失。
+     進度停在 100% 超過 4 秒就替它隱藏。只適用 Unity 預設範本，其他範本不受影響。 */
+  function clearStuckBar(doc) {
+    const bar = doc.getElementById("unity-loading-bar"), full = doc.getElementById("unity-progress-bar-full");
+    if (!bar || !full) return;
+    let seconds = 0;
+    const timer = setInterval(() => {
+      if (bar.style.display === "none") return clearInterval(timer);
+      seconds = full.style.width === "100%" ? seconds + 1 : 0;
+      if (seconds > 4) { bar.style.display = "none"; clearInterval(timer); }
+    }, 1000);
+  }
+
   const frame = document.createElement("iframe");
   frame.title = demo.title;
   frame.allow = "fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; xr-spatial-tracking";
@@ -52,6 +67,7 @@
     frame.onload = () => {
       if (demo.mockApi) installMock(frame.contentWindow, demo.mockApi);
       frame.contentWindow.focus(); // 讓鍵盤操作直接進入 Unity
+      clearStuckBar(frame.contentDocument);
     };
     frame.src = page;
     document.body.append(frame);

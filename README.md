@@ -78,6 +78,7 @@ projects/
 ```json
 {
   "previewPort": 8123,
+  "openDemo": "same",
   "defaults": {
     "summary": "以 3D 數位孿生呈現的機房管理平台。…",
     "tags": ["DCIM", "數位孿生", "機房管理"],
@@ -104,7 +105,19 @@ projects/
 
 ![大廳上方的提示：目前只能瀏覽大廳](docs/images/offline.webp)
 
-**更換埠號**：編輯 `settings.json` 的 `previewPort`，可用 1024 到 65535，存檔後自動生效。
+### 開啟 Demo 的方式
+
+編輯 `settings.json` 的 `openDemo`，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 `Publish.bat`。
+
+| 設定值 | 點擊「開啟 Demo」或縮圖時 | 上方 header |
+|---|---|---|
+| `"same"` | 在目前頁面開啟（預設） | 顯示 |
+| `"tab"` | 開新分頁 | 不顯示 |
+| `"window"` | 開獨立的新視窗；被瀏覽器阻擋時改開新分頁 | 不顯示 |
+
+### 更換埠號
+
+編輯 `settings.json` 的 `previewPort`，可用 1024 到 65535，存檔後自動生效。
 
 ## 發佈
 
@@ -167,7 +180,7 @@ GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB
 | `Inbox/` | 放新的 build，內容不會上傳 |
 | `projects/` | 各專案的設定與圖片，**平常只會改這裡** |
 | `demos/` | 各專案的 Unity build，保持原始輸出 |
-| `settings.json` | 預覽埠號與預設說明文字 |
+| `settings.json` | 開啟方式、預覽埠號與預設說明文字 |
 | `index.html`、`play.html` | 大廳與播放頁 |
 | `hub/base.css`、`lobby.css` | 樣式。品牌色是 `base.css` 的 `--go` |
 | `tools/` | 自動化工具的程式 |

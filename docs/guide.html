@@ -141,6 +141,14 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <figure><img src="images/player.webp" alt="播放頁，上方有返回大廳與全螢幕按鈕，下方是 3D 機房場景" width="1440" height="810" loading="lazy"><figcaption>播放頁。左上角返回大廳，右上角切換全螢幕。</figcaption></figure>
 <p>自動偵測沒開時，頁面會出現這段提示。雙擊 <code>Preview.bat</code> 後會自動切換過去。</p>
 <figure><img src="images/offline.webp" alt="大廳上方的綠色提示：目前只能瀏覽大廳" width="1200" height="448" loading="lazy"></figure>
+<h3>開啟 Demo 的方式</h3>
+<p>編輯 <code>settings.json</code> 的 <code>openDemo</code>，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 <code>Publish.bat</code>。</p>
+<table>
+<tr><th>設定值</th><th>點擊「開啟 Demo」或縮圖時</th><th>上方 header</th></tr>
+<tr><td><code>"same"</code></td><td>在目前頁面開啟（預設）</td><td>顯示</td></tr>
+<tr><td><code>"tab"</code></td><td>開新分頁</td><td>不顯示</td></tr>
+<tr><td><code>"window"</code></td><td>開獨立的新視窗；被瀏覽器阻擋時改開新分頁</td><td>不顯示</td></tr>
+</table>
 <h3>更換埠號</h3>
 <p>編輯根目錄的 <code>settings.json</code>，可用 1024 到 65535，存檔後自動生效：</p>
 <pre><code><i>"previewPort"</i>: 8123</code></pre>
@@ -199,7 +207,7 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <tr><td><code>Inbox/</code></td><td>放新的 build，內容不會上傳</td></tr>
 <tr><td><code>projects/</code></td><td>各專案的設定與圖片，<b>平常只會改這裡</b></td></tr>
 <tr><td><code>demos/</code></td><td>各專案的 Unity build，保持原始輸出</td></tr>
-<tr><td><code>settings.json</code></td><td>預覽埠號與預設說明文字</td></tr>
+<tr><td><code>settings.json</code></td><td>開啟方式、預覽埠號與預設說明文字</td></tr>
 <tr><td><code>index.html</code>、<code>play.html</code></td><td>大廳與播放頁</td></tr>
 <tr><td><code>hub/base.css</code>、<code>lobby.css</code></td><td>樣式。品牌色是 <code>base.css</code> 的 <code>--go</code></td></tr>
 <tr><td><code>tools/</code></td><td>自動化工具的程式</td></tr>
