@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>使用說明 | VzDevDemo</title>
+<link rel="icon" href="../hub/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../hub/base.css">
+<style>
+html{font-size:clamp(16px,.5vw + 7px,24px);scroll-behavior:smooth;scroll-padding-top:2rem}
+.hero{position:relative;min-height:min(78svh,46rem);display:flex;align-items:flex-end;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 25%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,#000 3%,rgba(0,0,0,.7) 40%,rgba(0,0,0,.15) 80%),linear-gradient(to right,rgba(0,0,0,.75),transparent 65%)}
+.hero div{position:relative;z-index:1;width:100%;max-width:76rem;margin:auto auto 0;padding:0 1.5rem 3.5rem}
+h1{font-size:clamp(2.6rem,6.5vw,5rem);font-weight:800;letter-spacing:-.035em;line-height:1.08}
+.hero p{margin-top:1rem;font-size:1.2rem;color:#dde1e7;max-width:34rem}
+.page{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:4.5rem;max-width:76rem;margin:auto;padding:3.5rem 1.5rem 7rem}
+nav{position:sticky;top:2.5rem;align-self:start;display:grid;font-size:.95rem;color:var(--soft)}
+nav a{padding:.36rem 0 .36rem .9rem;border-left:2px solid var(--line)}
+nav a:hover{color:var(--text)}nav a.on{color:var(--text);border-color:var(--go);font-weight:600}
+section{padding-top:5rem}section:first-child{padding-top:0}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.25;margin-bottom:.9rem}
+h3{margin:2.25rem 0 .4rem;font-size:1.15rem;font-weight:700}
+p,ul{margin:.75rem 0;color:#d5dae1;max-width:42rem}li{margin:.35rem 0}
+b{color:var(--text)}
+code{font-family:"Cascadia Code",Consolas,Menlo,monospace;font-size:.88em;background:#1c2027;padding:.12em .4em;border-radius:.3rem;overflow-wrap:anywhere}
+pre{margin:1.1rem 0;padding:1.2rem 1.4rem;background:var(--panel);border-radius:.7rem;overflow-x:auto;line-height:1.7;color:#d5dae1}
+pre code{background:none;padding:0;overflow-wrap:normal}
+pre i{font-style:normal;color:#9ad13b}pre s{text-decoration:none;color:#8d96a3}
+table{width:100%;border-collapse:collapse;margin:1.1rem 0;font-size:.96rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem 1rem .7rem 0;border-bottom:1px solid var(--line)}
+th{color:var(--soft);font-weight:500}td:first-child{white-space:nowrap}
+.n{display:inline-grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;background:var(--go);color:#000;font-weight:800;font-size:.9rem;flex:none}
+figure{margin:1.6rem 0}
+figure img{display:block;width:100%;height:auto;border-radius:.7rem;box-shadow:0 0 0 1px rgba(255,255,255,.1)}
+figcaption{margin-top:.6rem;font-size:.9rem;color:var(--soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin:1.6rem 0}.two figure{margin:0}.two figcaption b{display:block}
+.note{display:flex;gap:.9rem;margin:1.4rem 0;padding:1.05rem 1.25rem;border-radius:.7rem;background:#17210a;color:#e4efd2;max-width:none}
+.note .i{color:var(--go-hi);margin-top:.2rem}.note p{margin:0;color:inherit;max-width:none}
+/* 流程圖 */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);margin:1.8rem 0;padding:1.9rem 1.2rem 1.6rem;background:var(--panel);border-radius:.9rem;text-align:center}
+.flow div{position:relative;padding:0 .5rem}
+.flow .o{display:grid;place-items:center;width:3.6rem;height:3.6rem;margin:0 auto .9rem;border-radius:50%;background:#262b33;font-size:1.35rem;position:relative;z-index:1}
+.flow .auto .o{background:var(--go);color:#000}
+.flow div+div::before{content:"";position:absolute;top:1.8rem;right:50%;width:100%;height:2px;background:#3a414c}
+.flow b{display:block;line-height:1.35}.flow small{display:block;margin-top:.25rem;color:var(--soft);line-height:1.5}
+.flow .web .o{background:#fff;color:#000}
+/* 視窗示意 */
+.win{margin:1.6rem 0;border-radius:.7rem;overflow:hidden;background:#0c0c0c;box-shadow:0 0 0 1px #343a44}
+.win header{padding:.6rem 1rem;background:#22262d;font-size:.88rem;color:var(--soft)}
+.win pre{margin:0;background:none;border-radius:0}
+.files{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem;margin:1.8rem 0}
+.files .i{font-size:1.6rem;color:var(--go-hi)}.files b{display:block;margin:.5rem 0 .15rem}.files span{display:block;color:var(--soft);font-size:.95rem}
+details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:600;cursor:pointer}details p{margin:0 0 1.2rem}
+@media(max-width:58rem){.page{display:block}nav{position:static;margin-bottom:3rem;grid-template-columns:1fr 1fr}nav a,nav a.on{border:0;padding-left:0}}
+@media(max-width:44rem){.two,.files{grid-template-columns:1fr}td:first-child{white-space:normal}
+ .flow{grid-template-columns:1fr;text-align:left;gap:1.4rem;padding:1.5rem}.flow div{display:grid;grid-template-columns:3.6rem 1fr;column-gap:1rem;padding:0}.flow .o{grid-row:1/3;margin:0}.flow b{align-self:end}
+ .flow div+div::before{top:auto;bottom:100%;right:auto;left:1.75rem;width:2px;height:1.4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="hero"><img src="images/scene.webp" alt=""><div><h1>使用說明</h1><p>把 Unity build 丟進 Inbox，就會自動出現在大廳。</p></div></div>
+<div class="page">
+<nav aria-label="章節"><a href="#start">第一次使用</a><a href="#add">新增 Demo</a><a href="#info">說明文字與標籤</a><a href="#cover">封面與縮圖</a><a href="#preview">預覽與埠號</a><a href="#publish">發佈</a><a href="#update">更新與移除</a><a href="#mock">沒有後端怎麼辦</a><a href="#unity">Unity Build 設定</a><a href="#files">檔案與移植</a><a href="#trouble">疑難排解</a><a href="../index.html" style="margin-top:1rem;border-color:transparent">返回大廳</a></nav>
+<main>
+<section id="start"><h2>第一次使用</h2>
+<p>雙擊 <code>Auto Inbox On.bat</code>，只需要做一次。之後登入 Windows 會自動啟動，在背景做三件事：</p>
+<div class="files" id="fig-start">
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg><b>偵測 Inbox</b><span>有新的 build 就自動加入大廳</span></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg><b>偵測 projects</b><span>改了說明文字或封面就更新</span></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg><b>提供本機預覽</b><span>雙擊 index.html 就能操作 Demo</span></div>
+</div>
+<p>工作列會有一個最小化的視窗，點開可以看進度，關掉就會停止。要永久停用，雙擊 <code>Auto Inbox Off.bat</code>。</p>
+<p>使用 Windows 內建的 PowerShell 和 Edge（或 Chrome），不需要安裝其他東西。</p>
+</section>
+<section id="add"><h2>新增 Demo</h2>
+<p>綠色的步驟由工具自動完成，其他只要放檔案或雙擊。</p>
+<div class="flow" id="fig-flow">
+<div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg></span><b>Unity Build</b><small>輸出 WebGL</small></div>
+<div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg></span><b>丟進 Inbox</b><small>整個資料夾或 zip</small></div>
+<div class="auto"><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span><b>自動處理</b><small>命名、試跑、截圖</small></div>
+<div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg></span><b>本機預覽</b><small>雙擊 index.html</small></div>
+<div class="web"><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><b>發佈上線</b><small>雙擊 Publish.bat</small></div>
+</div>
+<p>把 Unity 輸出的 WebGL 資料夾整包丟進 <code>Inbox/</code>，一次多個或 zip 都可以。每個約需 30 秒到 4 分鐘，完成時會跳出 Windows 通知。點開工作列的視窗可以看到進度：</p>
+<div class="win" id="fig-win"><header>VzDevDemo Inbox 自動偵測</header><pre><code><i>  新增  MyDemo</i>
+    已加入大廳
+    試跑並截圖，約需 30 秒到 4 分鐘，請不要關閉視窗
+    封面  已自動截圖
+    API   已設定靜態回應 {}：/api/Sys/frontend-config
+<i>    完成  42 MB</i>
+    說明文字與標籤：projects/MyDemo/info.json</code></pre></div>
+<h3>工具會自動完成</h3>
+<table>
+<tr><th>項目</th><th>判斷方式</th></tr>
+<tr><td>名稱</td><td>使用資料夾名稱。<code>Build</code>、<code>WebGL</code> 這類通用名稱會改用 Unity 的 Product Name。</td></tr>
+<tr><td>封面與縮圖</td><td>在背景試跑 Demo 並截圖。</td></tr>
+<tr><td>說明與標籤</td><td>先套用機房管理平台的預設內容，之後可以修改。</td></tr>
+<tr><td>大小與日期</td><td>依 <code>Build</code> 資料夾計算；日期為加入或更新當天。</td></tr>
+<tr><td>靜態 API</td><td>試跑時呼叫到自家後端的路徑，會先設定回傳 <code>{}</code>。</td></tr>
+<tr><td>檢查</td><td>檔案超過 100 MB、沒開 Decompression Fallback、會連到外部網址、Console 印出 token，都會提醒。</td></tr>
+</table>
+<div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h8" /><path d="M2 7.37V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-1.796-1" /><path d="m5 10-3 3 3 3" /></svg><p>Inbox 裡的資料夾會被搬走，不是複製。想保留原始檔，請用複製貼上放進去。</p></div>
+</section>
+<section id="info"><h2>說明文字與標籤</h2>
+<p>每個 Demo 在 <code>projects/</code> 有自己的資料夾。用記事本或 VS Code 打開 <code>info.json</code>，存檔後重新整理預覽頁就會看到。</p>
+<pre><code>projects/
+  MyDemo/
+    <i>info.json</i>     <s>標題、說明、標籤、順序</s>
+    <i>cover.webp</i>    <s>封面 1920×1080</s>
+    <i>thumb.webp</i>    <s>縮圖 720×405</s></code></pre>
+<figure><img src="images/lobby-fields.webp" alt="大廳畫面，標示出標題、說明、下載資訊、封面與標籤的位置" width="1600" height="900" loading="lazy"><figcaption>編號對應下表的欄位。畫面為範例資料。</figcaption></figure>
+<table>
+<tr><th></th><th>欄位</th><th>用途</th></tr>
+<tr><td><span class="n">1</span></td><td><code>title</code></td><td>顯示名稱。</td></tr>
+<tr><td><span class="n">2</span></td><td><code>summary</code></td><td>說明文字，建議一到兩句話。</td></tr>
+<tr><td><span class="n">3</span></td><td><code>graphics</code>、<code>updated</code></td><td>圖形 API 與更新日期。留空就不顯示；下載大小由工具計算。</td></tr>
+<tr><td><span class="n">4</span></td><td><code>cover</code>、<code>thumb</code> 圖檔</td><td>不用寫在 json 裡，放進同一個資料夾就會使用。</td></tr>
+<tr><td><span class="n">5</span></td><td><code>tags</code></td><td>標籤。累積到 6 個 Demo 時，首頁會出現標籤篩選。</td></tr>
+<tr><td></td><td><code>order</code></td><td>數字越大排越前面，最大的是首頁預設大圖。新的 Demo 會自動排第一。</td></tr>
+<tr><td></td><td><code>mockApi</code></td><td>靜態 API 回應，見<a href="#mock" style="text-decoration:underline">沒有後端怎麼辦</a>。</td></tr>
+</table>
+<h3>修改預設內容</h3>
+<p>新的 Demo 會先套用根目錄 <code>settings.json</code> 裡的 <code>defaults</code>。改了只影響之後新增的 Demo。</p>
+<pre><code>"defaults": {
+  <i>"summary"</i>: "以 3D 數位孿生呈現的機房管理平台。…",
+  <i>"tags"</i>: ["DCIM", "數位孿生", "機房管理"],
+  <i>"graphics"</i>: "WebGPU / WebGL 2"
+}</code></pre>
+<div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></svg><p><code>hub/demos.js</code> 由工具自動產生，請不要直接修改，改了也會被蓋掉。</p></div>
+</section>
+<section id="cover"><h2>封面與縮圖</h2>
+<figure><img src="images/lobby.webp" alt="大廳首頁，滿版大圖與下方縮圖列" width="1600" height="900" loading="lazy"><figcaption>封面會同時用在滿版大圖和下方縮圖。滑鼠移到縮圖上，大圖會跟著切換。</figcaption></figure>
+<ul>
+<li><b>換成自己的圖：</b>把 1920×1080 的 <code>cover.png</code>（或 jpg）放進該專案的 <code>projects</code> 資料夾，會優先於自動截圖。</li>
+<li><b>重新自動截圖：</b>刪掉 <code>cover</code> 和 <code>thumb</code>，再把 build 放進 Inbox 一次。</li>
+</ul>
+</section>
+<section id="preview"><h2>預覽與埠號</h2>
+<p>自動偵測開著時，<b>雙擊 <code>index.html</code></b> 就會自動轉到本機預覽，大廳和 Demo 都能實際操作，只有這台電腦看得到。</p>
+<figure><img src="images/player.webp" alt="播放頁，上方有返回大廳與全螢幕按鈕，下方是 3D 機房場景" width="1440" height="810" loading="lazy"><figcaption>播放頁。左上角返回大廳，右上角切換全螢幕。</figcaption></figure>
+<p>自動偵測沒開時，頁面會出現這段提示。雙擊 <code>Preview.bat</code> 後會自動切換過去。</p>
+<figure><img src="images/offline.webp" alt="大廳上方的綠色提示：目前只能瀏覽大廳" width="1200" height="448" loading="lazy"></figure>
+<h3>更換埠號</h3>
+<p>編輯根目錄的 <code>settings.json</code>，可用 1024 到 65535，存檔後自動生效：</p>
+<pre><code><i>"previewPort"</i>: 8123</code></pre>
+</section>
+<section id="publish"><h2>發佈</h2>
+<p>在本機確認沒問題後，雙擊 <code>Publish.bat</code>。它會列出變更，輸入 <code>Y</code> 才會 commit 並 push，網站幾分鐘後更新。</p>
+<div class="win" id="fig-pub"><header>VzDevDemo</header><pre><code>  將要發佈的變更（3 項）：
+     M hub/demos.js
+    ?? demos/MyDemo/
+    ?? projects/MyDemo/
+  現在 commit 並 push 到 GitHub？輸入 Y 發佈，直接按 Enter 則先不發佈: <i>Y</i>
+<i>  已發佈，幾分鐘後網站會更新。</i></code></pre></div>
+<p>它會上傳這個資料夾的所有變更，包含你手動改過的檔案。</p>
+<div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><p>repo 是公開的，推上去就很難真正收回。發佈前請確認說明文字、截圖與 build 裡沒有不該公開的客戶名稱、token 或帳號。</p></div>
+</section>
+<section id="update"><h2>更新與移除</h2>
+<table>
+<tr><th>想做的事</th><th>做法</th></tr>
+<tr><td>更新 build</td><td>用同樣的資料夾名稱再放進 Inbox。標題、說明、標籤和封面都會保留，舊版移到 <code>Inbox/_old</code>。</td></tr>
+<tr><td>暫時隱藏</td><td>把 <code>demos/&lt;名稱&gt;</code> 移到別處，設定會留著。</td></tr>
+<tr><td>移除</td><td>刪除 <code>projects/&lt;名稱&gt;</code> 資料夾，build 會自動移到 <code>Inbox/_old</code>。已經發佈過的，再執行一次 <code>Publish.bat</code>，線上才會移除。</td></tr>
+<tr><td>救回</td><td>把 <code>Inbox/_old</code> 裡的 build 放回 Inbox。說明文字要重新填寫，除非先從資源回收筒還原 <code>projects/&lt;名稱&gt;</code>。</td></tr>
+<tr><td>釋放空間</td><td><code>Inbox/_old</code> 不會自動清除，確定不需要時可以直接刪除。</td></tr>
+</table>
+</section>
+<section id="mock"><h2>沒有後端怎麼辦</h2>
+<p>GitHub Pages 只能放靜態檔案。Demo 若在啟動時呼叫自家 API，會收到 404，可能停在載入畫面。<code>mockApi</code> 會代替後端回應，不需要改 C# 或重新 build。</p>
+<div class="two">
+<figure><img src="images/api-404.webp" alt="Demo 停在系統載入中" width="960" height="540" loading="lazy"><figcaption><b>沒有設定</b>API 得到 404，停在「系統載入中…」</figcaption></figure>
+<figure><img src="images/api-mock.webp" alt="Demo 正常顯示 3D 機房" width="960" height="540" loading="lazy"><figcaption><b>設定 mockApi</b>同一個 build，正常進入場景</figcaption></figure>
+</div>
+<p>工具會先幫你填上空的回應。Demo 需要真實資料時，在該專案的 <code>info.json</code> 補上內容：</p>
+<pre><code><i>"mockApi"</i>: {
+  "/api/Sys/frontend-config": {},
+  "/api/Rack/list": { "code": 200, "data": [ { "id": 1, "name": "A01" } ] }
+}</code></pre>
+<ul>
+<li>路徑要完全相符，不含網域與 <code>?</code> 後面的參數。</li>
+<li>GET、POST 等方法都會得到同一份內容。</li>
+<li>只有從大廳開啟時有效；直接開 <code>demos/&lt;名稱&gt;/index.html</code> 會照常連線。</li>
+</ul>
+</section>
+<section id="unity"><h2>Unity Build 設定</h2>
+<p>位置：Player Settings 的 Publishing Settings。</p>
+<table>
+<tr><th>設定</th><th>值</th><th>原因</th></tr>
+<tr><td>Compression Format</td><td>Gzip 或 Brotli</td><td>減少下載量。</td></tr>
+<tr><td>Decompression Fallback</td><td>開啟</td><td>GitHub Pages 無法設定 <code>Content-Encoding</code> 標頭。開啟後輸出檔為 <code>.unityweb</code>。</td></tr>
+<tr><td>Enable Native C/C++ Multithreading</td><td>關閉</td><td>多執行緒需要 COOP／COEP 標頭，GitHub Pages 無法設定。</td></tr>
+</table>
+<p>GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB。</p>
+</section>
+<section id="files"><h2>檔案與移植</h2>
+<table>
+<tr><th>檔案</th><th>負責</th></tr>
+<tr><td><code>Inbox/</code></td><td>放新的 build，內容不會上傳</td></tr>
+<tr><td><code>projects/</code></td><td>各專案的設定與圖片，<b>平常只會改這裡</b></td></tr>
+<tr><td><code>demos/</code></td><td>各專案的 Unity build，保持原始輸出</td></tr>
+<tr><td><code>settings.json</code></td><td>預覽埠號與預設說明文字</td></tr>
+<tr><td><code>index.html</code>、<code>play.html</code></td><td>大廳與播放頁</td></tr>
+<tr><td><code>hub/base.css</code>、<code>lobby.css</code></td><td>樣式。品牌色是 <code>base.css</code> 的 <code>--go</code></td></tr>
+<tr><td><code>tools/</code></td><td>自動化工具的程式</td></tr>
+</table>
+<p>要用在另一個 repo：複製整個資料夾（不含 <code>.git</code>），清空 <code>demos/</code>、<code>projects/</code>、<code>Inbox/_old</code> 和 <code>Inbox/_state</code>，再把 <code>index.html</code> 裡的網站名稱和 <code>og:image</code> 網址改掉。</p>
+</section>
+<section id="trouble"><h2>疑難排解</h2>
+<details><summary>放進 Inbox 沒有反應</summary><p>確認工作列有「VzDevDemo Inbox 自動偵測」視窗；沒有的話再雙擊一次 <code>Auto Inbox On.bat</code>。處理紀錄在 <code>Inbox/_state/log.txt</code>。</p></details>
+<details><summary>改了 info.json 但沒有更新</summary><p>多半是格式有誤，例如少了逗號或引號。自動偵測視窗會指出是哪個檔案，修正前大廳會維持原本的內容，<code>Publish.bat</code> 也不會發佈。</p></details>
+<details><summary>顯示埠號已被使用</summary><p>在 <code>settings.json</code> 換一個 <code>previewPort</code>，例如 8200。</p></details>
+<details><summary>處理到一半視窗被關掉</summary><p>不會遺失，下次啟動時會接著完成。</p></details>
+<details><summary>顯示「失敗」</summary><p>通常是資料夾正被檔案總管、Unity 或防毒軟體使用。關閉後雙擊 <code>Publish.bat</code> 重試，它會先處理 Inbox。</p></details>
+<details><summary>顯示「Demo 檔案不存在」</summary><p><code>projects</code> 和 <code>demos</code> 的資料夾名稱不同。GitHub Pages 會區分大小寫，Windows 不會。</p></details>
+<details><summary>Demo 停在載入畫面</summary><p>按 F12 看 Network，找出 404 的 API 路徑，加進該專案的 <code>mockApi</code>。</p></details>
+<details><summary>發佈後還是舊畫面</summary><p>等幾分鐘後按 Ctrl+F5 重新整理。</p></details>
+
+</section>
+</main>
+</div>
+<script>
+// 側欄標示目前閱讀的章節
+const links = new Map([...document.querySelectorAll('nav a[href^="#"]')].map(a => [a.hash.slice(1), a]));
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { links.forEach(a => a.classList.remove("on")); links.get(e.target.id).classList.add("on"); }
+}), { rootMargin: "-20% 0px -75%" });
+document.querySelectorAll("main section").forEach(s => io.observe(s));
+</script>
+</body>
+</html>

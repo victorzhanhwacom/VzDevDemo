@@ -1,0 +1,16 @@
+/* 共用：字體、色彩、按鈕。改品牌色只要改 --go */
+@font-face{font-family:"Red Hat Display";src:url(red-hat-display.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{--ink:#000;--panel:#14171c;--line:#2b3038;--text:#f5f7fa;--soft:#b3bac5;--go:#76b900;--go-hi:#8fd400;
+--font:"Red Hat Display","PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+/* 1920 寬為 16px，4K 螢幕等比放大 */
+html{font-size:clamp(16px,.68vw + 3px,30px);background:var(--ink)}
+body{font-family:var(--font);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--go-hi);outline-offset:3px}
+svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.go{display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.7rem .8rem 1.4rem;border-radius:.5rem;background:var(--go);color:#000;font-weight:700}
+.go:hover{background:var(--go-hi)}
+.go svg{fill:currentColor;stroke:none}
+[hidden]{display:none!important}

@@ -1,0 +1,11 @@
+{
+  "title": "全球人壽DCIM",
+  "summary": "資料中心機房 3D 監控場景。俯瞰整層機櫃、管線與隔間，並從側欄切換電力、溫濕度、空調、消防、監視器與門禁。",
+  "tags": ["DCIM", "數位孿生"],
+  "graphics": "WebGPU / WebGL 2",
+  "order": 1,
+  "updated": "2026-12-28",
+  "mockApi": {
+    "/api/Sys/frontend-config": {}
+  }
+}

@@ -1,0 +1,15 @@
+// 自動產生，請勿修改。要改標題、說明、標籤或順序，請編輯 projects/<名稱>/info.json
+window.VZ_PREVIEW = "http://localhost:8123/VzDevDemo/"; // 雙擊 index.html 時會轉到這裡，埠號在 settings.json
+window.VZ_DEMOS = [
+Object.assign({ id: "DCIM_TransGloble", size: "42 MB", cover: "projects/DCIM_TransGloble/cover.webp", thumb: "projects/DCIM_TransGloble/thumb.webp" }, {
+  "title": "全球人壽DCIM",
+  "summary": "資料中心機房 3D 監控場景。俯瞰整層機櫃、管線與隔間，並從側欄切換電力、溫濕度、空調、消防、監視器與門禁。",
+  "tags": ["DCIM", "數位孿生"],
+  "graphics": "WebGPU / WebGL 2",
+  "order": 1,
+  "updated": "2026-12-28",
+  "mockApi": {
+    "/api/Sys/frontend-config": {}
+  }
+})
+];
