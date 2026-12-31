@@ -44,6 +44,7 @@ figcaption{margin-top:.6rem;font-size:.9rem;color:var(--soft)}
 .flow div+div::before{content:"";position:absolute;top:1.8rem;right:50%;width:100%;height:2px;background:#3a414c}
 .flow b{display:block;line-height:1.35}.flow small{display:block;margin-top:.25rem;color:var(--soft);line-height:1.5}
 .flow .web .o{background:#fff;color:#000}
+.dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.6rem}.dot.sq{border-radius:.15rem}
 /* 視窗示意 */
 .win{margin:1.6rem 0;border-radius:.7rem;overflow:hidden;background:#0c0c0c;box-shadow:0 0 0 1px #343a44}
 .win header{padding:.6rem 1rem;background:#22262d;font-size:.88rem;color:var(--soft)}
@@ -59,37 +60,39 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 </style>
 </head>
 <body>
-<div class="hero"><img src="images/scene.webp" alt=""><div><h1>使用說明</h1><p>把 Unity build 丟進 Inbox，就會自動出現在大廳。</p></div></div>
+<div class="hero"><img src="images/scene.webp" alt=""><div><h1>使用說明</h1><p>把 Unity build 丟進 inbox，就會自動出現在大廳。</p></div></div>
 <div class="page">
-<nav aria-label="章節"><a href="#start">第一次使用</a><a href="#add">新增 Demo</a><a href="#info">說明文字與標籤</a><a href="#cover">封面與縮圖</a><a href="#preview">預覽與埠號</a><a href="#publish">發佈</a><a href="#update">更新與移除</a><a href="#mock">沒有後端怎麼辦</a><a href="#unity">Unity Build 設定</a><a href="#files">檔案與移植</a><a href="#trouble">疑難排解</a><a href="../index.html" style="margin-top:1rem;border-color:transparent">返回大廳</a></nav>
+<nav aria-label="章節"><a href="#start">第一次使用</a><a href="#add">新增 Demo</a><a href="#progress">進度視窗</a><a href="#info">說明文字與標籤</a><a href="#cover">封面與縮圖</a><a href="#preview">預覽與埠號</a><a href="#publish">發佈</a><a href="#update">覆蓋更新與移除</a><a href="#mock">沒有後端怎麼辦</a><a href="#unity">Unity Build 設定</a><a href="#files">檔案與移植</a><a href="#trouble">疑難排解</a><a href="../index.html" style="margin-top:1rem;border-color:transparent">返回大廳</a></nav>
 <main>
 <section id="start"><h2>第一次使用</h2>
-<p>雙擊 <code>Auto Inbox On.bat</code>，只需要做一次。之後登入 Windows 會自動啟動，在背景做三件事：</p>
+<p>雙擊 <code>install.bat</code>，只需要做一次。之後登入 Windows 會自動啟動，在背景做三件事：</p>
 <div class="files" id="fig-start">
-<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg><b>偵測 Inbox</b><span>有新的 build 就自動加入大廳</span></div>
+<div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg><b>偵測 inbox</b><span>有新的 build 就自動加入大廳</span></div>
 <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z" /><path d="M14.487 7.858A1 1 0 0 1 14 7V2" /><path d="M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516" /><path d="M8 18h1" /></svg><b>偵測 projects</b><span>改了說明文字或封面就更新</span></div>
 <div><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg><b>提供本機預覽</b><span>雙擊 index.html 就能操作 Demo</span></div>
 </div>
-<p>工作列會有一個最小化的視窗，點開可以看進度，關掉就會停止。要永久停用，雙擊 <code>Auto Inbox Off.bat</code>。</p>
+<p>平常沒有視窗，開始處理時才會跳出<a href="#progress" style="text-decoration:underline">進度視窗</a>。</p>
+<table>
+<tr><th>雙擊</th><th>用途</th></tr>
+<tr><td><code>install.bat</code></td><td>啟用自動偵測，登入 Windows 時自動啟動。</td></tr>
+<tr><td><code>show_progress.bat</code></td><td>打開進度視窗，看目前處理狀況。</td></tr>
+<tr><td><code>process_now.bat</code></td><td>不開自動偵測，手動處理一次 inbox。</td></tr>
+<tr><td><code>preview.bat</code></td><td>自動偵測沒開時，單獨提供本機預覽。</td></tr>
+<tr><td><code>publish.bat</code></td><td>發佈到網站。</td></tr>
+<tr><td><code>uninstall.bat</code></td><td>停用自動偵測，檔案都保留。</td></tr>
+</table>
 <p>使用 Windows 內建的 PowerShell 和 Edge（或 Chrome），不需要安裝其他東西。</p>
 </section>
 <section id="add"><h2>新增 Demo</h2>
 <p>綠色的步驟由工具自動完成，其他只要放檔案或雙擊。</p>
 <div class="flow" id="fig-flow">
 <div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /><path d="M12 22V12" /><polyline points="3.29 7 12 12 20.71 7" /><path d="m7.5 4.27 9 5.15" /></svg></span><b>Unity Build</b><small>輸出 WebGL</small></div>
-<div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg></span><b>丟進 Inbox</b><small>整個資料夾或 zip</small></div>
+<div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg></span><b>丟進 inbox</b><small>整個資料夾或 zip</small></div>
 <div class="auto"><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /><circle cx="12" cy="13" r="3" /></svg></span><b>自動處理</b><small>命名、試跑、截圖</small></div>
 <div><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z" /><path d="M12 17v4" /><path d="M8 21h8" /><rect x="2" y="3" width="20" height="14" rx="2" /></svg></span><b>本機預覽</b><small>雙擊 index.html</small></div>
-<div class="web"><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><b>發佈上線</b><small>雙擊 Publish.bat</small></div>
+<div class="web"><span class="o"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg></span><b>發佈上線</b><small>雙擊 publish.bat</small></div>
 </div>
-<p>把 Unity 輸出的 WebGL 資料夾整包丟進 <code>Inbox/</code>，一次多個或 zip 都可以。每個約需 30 秒到 4 分鐘，完成時會跳出 Windows 通知。點開工作列的視窗可以看到進度：</p>
-<div class="win" id="fig-win"><header>VzDevDemo Inbox 自動偵測</header><pre><code><i>  新增  MyDemo</i>
-    已加入大廳
-    試跑並截圖，約需 30 秒到 4 分鐘，請不要關閉視窗
-    封面  已自動截圖
-    API   已設定靜態回應 {}：/api/Sys/frontend-config
-<i>    完成  42 MB</i>
-    說明文字與標籤：projects/MyDemo/info.json</code></pre></div>
+<p>把 Unity 輸出的 WebGL 資料夾整包丟進 <code>inbox/</code>，一次多個或 zip 都可以。每個約需 30 秒到 4 分鐘，進度視窗會自動跳出，完成時也有 Windows 通知。</p>
 <h3>工具會自動完成</h3>
 <table>
 <tr><th>項目</th><th>判斷方式</th></tr>
@@ -100,7 +103,26 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <tr><td>靜態 API</td><td>試跑時呼叫到自家後端的路徑，會先設定回傳 <code>{}</code>。</td></tr>
 <tr><td>檢查</td><td>檔案超過 100 MB、沒開 Decompression Fallback、會連到外部網址、Console 印出 token，都會提醒。</td></tr>
 </table>
-<div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h8" /><path d="M2 7.37V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-1.796-1" /><path d="m5 10-3 3 3 3" /></svg><p>Inbox 裡的資料夾會被搬走，不是複製。想保留原始檔，請用複製貼上放進去。</p></div>
+<div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 13h8" /><path d="M2 7.37V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-1.796-1" /><path d="m5 10-3 3 3 3" /></svg><p>inbox 裡的資料夾會被搬走，不是複製。想保留原始檔，請用複製貼上放進去。名稱和現有的 Demo 相同時會<a href="#update" style="text-decoration:underline">直接覆蓋更新</a>。</p></div>
+</section>
+<section id="progress"><h2>進度視窗</h2>
+<p>開始處理時自動出現在螢幕右下角，顯示目前步驟、百分比、已執行時間、上次花費的時間，以及 inbox 裡還有哪些在排隊。</p>
+<figure><img src="images/progress.webp" alt="進度視窗的三種狀態：處理中、完成、處理失敗" width="1800" height="694" loading="lazy"><figcaption>由左到右：處理中、完成但有提醒、處理失敗。畫面為範例資料。</figcaption></figure>
+<table>
+<tr><th>標示</th><th>意思</th></tr>
+<tr><td><i class="dot" style="background:#76b900"></i>綠燈</td><td>處理中（閃爍）或已完成。</td></tr>
+<tr><td><i class="dot" style="background:#86868b"></i>灰燈</td><td>待命中。</td></tr>
+<tr><td><i class="dot" style="background:#ff9f0a"></i>橘燈</td><td>自動偵測沒有執行，或上次處理被中斷。</td></tr>
+<tr><td><i class="dot" style="background:#ff453a"></i>紅燈</td><td>處理失敗，原因會直接寫出來。</td></tr>
+<tr><td><i class="dot sq" style="background:#ff9f0a"></i>橘框</td><td>處理完成但有提醒，例如檔案太大、印出 token。</td></tr>
+<tr><td><i class="dot sq" style="background:#64d2ff"></i>藍框</td><td>有變更還沒發佈到網站。</td></tr>
+</table>
+<ul>
+<li>關閉視窗<b>不影響處理</b>；再打開：雙擊 <code>show_progress.bat</code>。</li>
+<li>視窗上的按鈕可以直接預覽大廳、發佈、看最新報告。</li>
+<li>每次處理都會在 <code>reports/</code> 留一份報告（含封面截圖），<code>總表.csv</code> 是所有紀錄。</li>
+<li>不想自動跳出：在這個資料夾放一個空的 <code>no_window.txt</code>。</li>
+</ul>
 </section>
 <section id="info"><h2>說明文字與標籤</h2>
 <p>每個 Demo 在 <code>projects/</code> 有自己的資料夾。用記事本或 VS Code 打開 <code>info.json</code>，存檔後重新整理預覽頁就會看到。</p>
@@ -133,16 +155,16 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <figure><img src="images/lobby.webp" alt="大廳首頁，滿版大圖與下方縮圖列" width="1600" height="900" loading="lazy"><figcaption>封面會同時用在滿版大圖和下方縮圖。滑鼠移到縮圖上，大圖會跟著切換。</figcaption></figure>
 <ul>
 <li><b>換成自己的圖：</b>把 1920×1080 的 <code>cover.png</code>（或 jpg）放進該專案的 <code>projects</code> 資料夾，會優先於自動截圖。</li>
-<li><b>重新自動截圖：</b>刪掉 <code>cover</code> 和 <code>thumb</code>，再把 build 放進 Inbox 一次。</li>
+<li><b>重新自動截圖：</b>刪掉 <code>cover</code> 和 <code>thumb</code>，再把 build 放進 inbox 一次。</li>
 </ul>
 </section>
 <section id="preview"><h2>預覽與埠號</h2>
 <p>自動偵測開著時，<b>雙擊 <code>index.html</code></b> 就會自動轉到本機預覽，大廳和 Demo 都能實際操作，只有這台電腦看得到。</p>
 <figure><img src="images/player.webp" alt="播放頁，上方有返回大廳與全螢幕按鈕，下方是 3D 機房場景" width="1440" height="810" loading="lazy"><figcaption>播放頁。左上角返回大廳，右上角切換全螢幕。</figcaption></figure>
-<p>自動偵測沒開時，頁面會出現這段提示。雙擊 <code>Preview.bat</code> 後會自動切換過去。</p>
+<p>自動偵測沒開時，頁面會出現這段提示。雙擊 <code>preview.bat</code> 後會自動切換過去。</p>
 <figure><img src="images/offline.webp" alt="大廳上方的綠色提示：目前只能瀏覽大廳" width="1200" height="448" loading="lazy"></figure>
 <h3>開啟 Demo 的方式</h3>
-<p>編輯 <code>settings.json</code> 的 <code>openDemo</code>，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 <code>Publish.bat</code>。</p>
+<p>編輯 <code>settings.json</code> 的 <code>openDemo</code>，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 <code>publish.bat</code>。</p>
 <table>
 <tr><th>設定值</th><th>點擊「開啟 Demo」或縮圖時</th><th>上方 header</th></tr>
 <tr><td><code>"same"</code></td><td>在目前頁面開啟（預設）</td><td>顯示</td></tr>
@@ -154,7 +176,7 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <pre><code><i>"previewPort"</i>: 8123</code></pre>
 </section>
 <section id="publish"><h2>發佈</h2>
-<p>在本機確認沒問題後，雙擊 <code>Publish.bat</code>。它會列出變更，輸入 <code>Y</code> 才會 commit 並 push，網站幾分鐘後更新。</p>
+<p>在本機確認沒問題後，雙擊 <code>publish.bat</code>。它會列出變更，輸入 <code>Y</code> 才會 commit 並 push，網站幾分鐘後更新。</p>
 <div class="win" id="fig-pub"><header>VzDevDemo</header><pre><code>  將要發佈的變更（3 項）：
      M hub/demos.js
     ?? demos/MyDemo/
@@ -164,14 +186,15 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <p>它會上傳這個資料夾的所有變更，包含你手動改過的檔案。</p>
 <div class="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></svg><p>repo 是公開的，推上去就很難真正收回。發佈前請確認說明文字、截圖與 build 裡沒有不該公開的客戶名稱、token 或帳號。</p></div>
 </section>
-<section id="update"><h2>更新與移除</h2>
+<section id="update"><h2>覆蓋更新與移除</h2>
 <table>
 <tr><th>想做的事</th><th>做法</th></tr>
-<tr><td>更新 build</td><td>用同樣的資料夾名稱再放進 Inbox。標題、說明、標籤和封面都會保留，舊版移到 <code>Inbox/_old</code>。</td></tr>
+<tr><td>覆蓋更新</td><td>用同樣的資料夾名稱再放進 inbox，不分大小寫。build 換成新的；標題、說明、標籤和封面都會保留。</td></tr>
+<tr><td>還原上一版</td><td>覆蓋前的 build 在 <code>_archive/&lt;名稱&gt;</code>，放回 inbox 就會換回來。每個 Demo 只留最近一版。</td></tr>
 <tr><td>暫時隱藏</td><td>把 <code>demos/&lt;名稱&gt;</code> 移到別處，設定會留著。</td></tr>
-<tr><td>移除</td><td>刪除 <code>projects/&lt;名稱&gt;</code> 資料夾，build 會自動移到 <code>Inbox/_old</code>。已經發佈過的，再執行一次 <code>Publish.bat</code>，線上才會移除。</td></tr>
-<tr><td>救回</td><td>把 <code>Inbox/_old</code> 裡的 build 放回 Inbox。說明文字要重新填寫，除非先從資源回收筒還原 <code>projects/&lt;名稱&gt;</code>。</td></tr>
-<tr><td>釋放空間</td><td><code>Inbox/_old</code> 不會自動清除，確定不需要時可以直接刪除。</td></tr>
+<tr><td>移除</td><td>刪除 <code>projects/&lt;名稱&gt;</code> 資料夾，build 會自動移到 <code>_archive</code>。已經發佈過的，再執行一次 <code>publish.bat</code>，線上才會移除。</td></tr>
+<tr><td>救回</td><td>把 <code>_archive</code> 裡的 build 放回 inbox。說明文字要重新填寫，除非先從資源回收筒還原 <code>projects/&lt;名稱&gt;</code>。</td></tr>
+<tr><td>釋放空間</td><td><code>_archive</code>、<code>processed</code>、<code>failed</code>、<code>reports</code>、<code>logs</code> 的內容確定不需要時，都可以直接刪除。</td></tr>
 </table>
 </section>
 <section id="mock"><h2>沒有後端怎麼辦</h2>
@@ -202,27 +225,39 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <p>GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB。</p>
 </section>
 <section id="files"><h2>檔案與移植</h2>
+<figure><img src="images/folders.webp" alt="資料夾流程：inbox 到 working 到 demos，失敗的到 failed" width="1800" height="716" loading="lazy"></figure>
+<h3>只在本機，不會上傳</h3>
+<table>
+<tr><th>資料夾</th><th>內容</th></tr>
+<tr><td><code>inbox/</code></td><td>放新的 build</td></tr>
+<tr><td><code>working/</code></td><td>處理中，請不要動</td></tr>
+<tr><td><code>processed/</code></td><td>處理完的 zip</td></tr>
+<tr><td><code>failed/</code></td><td>無法處理的內容，原樣保留</td></tr>
+<tr><td><code>_archive/</code></td><td>被覆蓋或移除的 Demo，每個留最近一版</td></tr>
+<tr><td><code>reports/</code></td><td>每次處理的報告與 <code>總表.csv</code></td></tr>
+<tr><td><code>logs/</code></td><td>執行紀錄</td></tr>
+</table>
+<h3>網站與設定，會上傳</h3>
 <table>
 <tr><th>檔案</th><th>負責</th></tr>
-<tr><td><code>Inbox/</code></td><td>放新的 build，內容不會上傳</td></tr>
 <tr><td><code>projects/</code></td><td>各專案的設定與圖片，<b>平常只會改這裡</b></td></tr>
 <tr><td><code>demos/</code></td><td>各專案的 Unity build，保持原始輸出</td></tr>
 <tr><td><code>settings.json</code></td><td>開啟方式、預覽埠號與預設說明文字</td></tr>
 <tr><td><code>index.html</code>、<code>play.html</code></td><td>大廳與播放頁</td></tr>
 <tr><td><code>hub/base.css</code>、<code>lobby.css</code></td><td>樣式。品牌色是 <code>base.css</code> 的 <code>--go</code></td></tr>
-<tr><td><code>tools/</code></td><td>自動化工具的程式</td></tr>
+<tr><td><code>scripts/</code></td><td>自動化工具的程式</td></tr>
 </table>
-<p>要用在另一個 repo：複製整個資料夾（不含 <code>.git</code>），清空 <code>demos/</code>、<code>projects/</code>、<code>Inbox/_old</code> 和 <code>Inbox/_state</code>，再把 <code>index.html</code> 裡的網站名稱和 <code>og:image</code> 網址改掉。</p>
+<p>要用在另一個 repo：複製整個資料夾（不含 <code>.git</code>），清空 <code>demos/</code>、<code>projects/</code> 和上面只在本機的資料夾，再把 <code>index.html</code> 裡的網站名稱和 <code>og:image</code> 網址改掉。</p>
 </section>
 <section id="trouble"><h2>疑難排解</h2>
-<details><summary>放進 Inbox 沒有反應</summary><p>確認工作列有「VzDevDemo Inbox 自動偵測」視窗；沒有的話再雙擊一次 <code>Auto Inbox On.bat</code>。處理紀錄在 <code>Inbox/_state/log.txt</code>。</p></details>
-<details><summary>改了 info.json 但沒有更新</summary><p>多半是格式有誤，例如少了逗號或引號。自動偵測視窗會指出是哪個檔案，修正前大廳會維持原本的內容，<code>Publish.bat</code> 也不會發佈。</p></details>
+<details><summary>放進 inbox 沒有反應</summary><p>雙擊 <code>show_progress.bat</code>。顯示「自動偵測沒有執行」就再雙擊一次 <code>install.bat</code>；一直顯示「等待檔案就緒」，代表資料夾裡找不到 <code>index.html</code> 與 <code>Build/*.loader.js</code>。詳細紀錄在 <code>logs/</code>。</p></details>
+<details><summary>改了 info.json 但沒有更新</summary><p>多半是格式有誤，例如少了逗號或引號。<code>logs/</code> 裡當天的紀錄會指出是哪個檔案，修正前大廳會維持原本的內容，<code>publish.bat</code> 也不會發佈。</p></details>
 <details><summary>顯示埠號已被使用</summary><p>在 <code>settings.json</code> 換一個 <code>previewPort</code>，例如 8200。</p></details>
-<details><summary>處理到一半視窗被關掉</summary><p>不會遺失，下次啟動時會接著完成。</p></details>
-<details><summary>顯示「失敗」</summary><p>通常是資料夾正被檔案總管、Unity 或防毒軟體使用。關閉後雙擊 <code>Publish.bat</code> 重試，它會先處理 Inbox。</p></details>
+<details><summary>處理到一半關機或登出</summary><p>不會遺失，下次啟動時會接著完成。</p></details>
+<details><summary>顯示「失敗」</summary><p>通常是資料夾正被檔案總管、Unity 或防毒軟體使用。視窗與報告會寫出原因。內容在 <code>failed/</code> 的，修正後放回 <code>inbox/</code>；還留在 <code>inbox/</code> 的，關閉使用它的程式後雙擊 <code>process_now.bat</code>。</p></details>
 <details><summary>顯示「Demo 檔案不存在」</summary><p><code>projects</code> 和 <code>demos</code> 的資料夾名稱不同。GitHub Pages 會區分大小寫，Windows 不會。</p></details>
 <details><summary>Demo 停在載入畫面</summary><p>按 F12 看 Network，找出 404 的 API 路徑，加進該專案的 <code>mockApi</code>。</p></details>
-<details><summary>發佈後還是舊畫面</summary><p>等幾分鐘後按 Ctrl+F5 重新整理。</p></details>
+<details><summary>發佈後還是舊畫面</summary><p>先確認已雙擊 <code>publish.bat</code> 並輸入 <code>Y</code>，等約 10 分鐘讓 GitHub Pages 更新，再重新整理。</p><p>Unity PWA 範本的 ServiceWorker 會讓瀏覽器一直載入舊版，工具已自動處理：匯入時換成不快取的版本，從大廳開啟時也會清掉舊快取，不需要手動清除瀏覽器資料。</p></details>
 
 </section>
 </main>

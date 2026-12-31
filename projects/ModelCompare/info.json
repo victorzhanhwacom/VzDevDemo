@@ -1,0 +1,9 @@
+{
+  "title": "ModelCompare",
+  "summary": "將Revit模型與Blender模型進行比較，並提供差異分析與視覺化呈現。",
+  "tags": ["Model", "Revit"],
+  "graphics": "WebGPU / WebGL 2",
+  "order": 3,
+  "updated": "2026-12-31",
+  "mockApi": {}
+}

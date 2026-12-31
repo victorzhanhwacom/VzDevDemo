@@ -1,2 +1,10 @@
-/Inbox/*
-!/Inbox/README.txt
+# 自動化工具在本機使用的資料夾，不上傳
+/inbox/*
+!/inbox/README.txt
+/working/
+/processed/
+/failed/
+/reports/
+/logs/
+/_archive/
+/no_window.txt

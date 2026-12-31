@@ -19,7 +19,7 @@
   document.title = demo.title + " | VzDevDemo";
   document.getElementById("name").textContent = demo.title;
   if (location.protocol === "file:")
-    return fail("需要透過網站開啟", "瀏覽器不允許直接從硬碟執行 Unity WebGL。請雙擊 Auto Inbox On.bat 或 Preview.bat，這個頁面會自動接著開啟。");
+    return fail("需要透過網站開啟", "瀏覽器不允許直接從硬碟執行 Unity WebGL。請雙擊 install.bat 或 preview.bat，這個頁面會自動接著開啟。");
 
   /* 靜態 API：攔截 iframe 內的 fetch / XMLHttpRequest，路徑符合 mockApi 就直接回傳 JSON，其餘照常連線。
      在 iframe load 時安裝，此時 Unity 引擎還沒啟動，一定早於 C# 的第一個請求。 */
@@ -57,12 +57,26 @@
     }, 1000);
   }
 
+  /* Unity PWA 範本的 ServiceWorker 會一直回傳舊 build。載入前先移除它與它的快取，只處理 demos/ 底下的內容。
+     UnityCache 是 Unity loader 自己的快取，會向伺服器確認新舊，保留可省下重複下載。 */
+  async function dropOldBuilds() {
+    const base = new URL("demos/", location.href).href;
+    if (navigator.serviceWorker)
+      for (const r of await navigator.serviceWorker.getRegistrations()) if (r.scope.startsWith(base)) await r.unregister();
+    if (!window.caches) return;
+    for (const name of await caches.keys()) {
+      if (name.startsWith("UnityCache")) continue;
+      const cache = await caches.open(name);
+      for (const r of await cache.keys()) if (r.url.startsWith(base)) await cache.delete(r);
+    }
+  }
+
   const frame = document.createElement("iframe");
   frame.title = demo.title;
   frame.allow = "fullscreen; autoplay; gamepad; clipboard-read; clipboard-write; xr-spatial-tracking";
   const page = "demos/" + encodeURIComponent(demo.id) + "/index.html";
 
-  fetch(page, { method: "HEAD" }).then(r => {
+  dropOldBuilds().catch(() => {}).then(() => fetch(page, { method: "HEAD" })).then(r => {
     if (!r.ok) return fail("Demo 檔案不存在", "找不到 " + page + "，請確認 projects 與 demos 裡的資料夾名稱完全相同（含大小寫）。");
     frame.onload = () => {
       if (demo.mockApi) installMock(frame.contentWindow, demo.mockApi);

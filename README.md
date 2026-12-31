@@ -5,35 +5,42 @@
 # VzDevDemo
 
 **在瀏覽器裡直接開啟的 Unity WebGL Demo 大廳**<br>
-把 build 丟進 Inbox，就會自動出現在大廳。
+把 build 丟進 inbox，就會自動出現在大廳。
 
 [**進入大廳**](https://victorzhanhwacom.github.io/VzDevDemo/)　｜　[HTML 版使用說明](https://victorzhanhwacom.github.io/VzDevDemo/docs/guide.html)
 
 </div>
 
-![流程：Unity Build、丟進 Inbox、自動處理、本機預覽、發佈上線](docs/images/flow.webp)
+![流程：Unity Build、丟進 inbox、自動處理、本機預覽、發佈上線](docs/images/flow.webp)
 
-**目錄**：[第一次使用](#第一次使用)　[新增 Demo](#新增-demo)　[說明文字與標籤](#說明文字與標籤)　[封面與縮圖](#封面與縮圖)　[預覽與埠號](#預覽與埠號)　[發佈](#發佈)　[更新與移除](#更新與移除)　[沒有後端怎麼辦](#沒有後端怎麼辦)　[Unity Build 設定](#unity-build-設定)　[檔案與移植](#檔案與移植)　[疑難排解](#疑難排解)
+**目錄**：[第一次使用](#第一次使用)　[新增 Demo](#新增-demo)　[進度視窗](#進度視窗)　[說明文字與標籤](#說明文字與標籤)　[封面與縮圖](#封面與縮圖)　[預覽與埠號](#預覽與埠號)　[發佈](#發佈)　[覆蓋更新與移除](#覆蓋更新與移除)　[沒有後端怎麼辦](#沒有後端怎麼辦)　[Unity Build 設定](#unity-build-設定)　[檔案與移植](#檔案與移植)　[疑難排解](#疑難排解)
 
 ## 第一次使用
 
-雙擊 **`Auto Inbox On.bat`**，只需要做一次。之後登入 Windows 會自動啟動，在背景做三件事：
+雙擊 **`install.bat`**，只需要做一次。之後登入 Windows 會自動啟動，在背景做三件事：
 
-![偵測 Inbox、偵測 projects、提供本機預覽](docs/images/auto-start.webp)
+![偵測 inbox、偵測 projects、提供本機預覽](docs/images/auto-start.webp)
 
-工作列會有一個最小化的視窗，點開可以看進度，關掉就會停止。要永久停用，雙擊 `Auto Inbox Off.bat`。
+平常沒有視窗，開始處理時才會跳出[進度視窗](#進度視窗)。
+
+| 雙擊 | 用途 |
+|---|---|
+| **`install.bat`** | 啟用自動偵測，登入 Windows 時自動啟動 |
+| **`show_progress.bat`** | 打開進度視窗，看目前處理狀況 |
+| **`process_now.bat`** | 不開自動偵測，手動處理一次 inbox |
+| **`preview.bat`** | 自動偵測沒開時，單獨提供本機預覽 |
+| **`publish.bat`** | 發佈到網站 |
+| **`uninstall.bat`** | 停用自動偵測，檔案都保留 |
 
 使用 Windows 內建的 PowerShell 和 Edge（或 Chrome），不需要安裝其他東西。
 
 ## 新增 Demo
 
-1. 把 Unity 輸出的 WebGL 資料夾整包丟進 **`Inbox/`**，一次多個或 zip 都可以。
-2. 等 Windows 通知，每個約需 30 秒到 4 分鐘。
+1. 把 Unity 輸出的 WebGL 資料夾整包丟進 **`inbox/`**，一次多個或 zip 都可以。
+2. 等進度視窗顯示完成，每個約需 30 秒到 4 分鐘。
 3. 需要時修改 `projects/<名稱>/info.json` 的說明文字與標籤。
 4. 雙擊 **`index.html`** 檢查。
-5. 雙擊 **`Publish.bat`** 發佈。
-
-![自動偵測視窗顯示處理進度](docs/images/inbox-window.webp)
+5. 雙擊 **`publish.bat`** 發佈。
 
 | 工具自動完成 | 判斷方式 |
 |---|---|
@@ -45,7 +52,28 @@
 | **檢查** | 超過 100 MB、沒開 Decompression Fallback、連到外部網址、Console 印出 token 都會提醒 |
 
 > [!NOTE]
-> `Inbox` 裡的資料夾會被搬走，不是複製。想保留原始檔，請用複製貼上放進去。
+> `inbox` 裡的資料夾會被搬走，不是複製。想保留原始檔，請用複製貼上放進去。<br>
+> 名稱和現有的 Demo 相同時會直接覆蓋更新，見[覆蓋更新與移除](#覆蓋更新與移除)。
+
+## 進度視窗
+
+開始處理時自動出現在螢幕右下角，顯示目前步驟、百分比、已執行時間、上次花費的時間，以及 inbox 裡還有哪些在排隊。
+
+![進度視窗的三種狀態：處理中、完成、處理失敗](docs/images/progress.webp)
+
+| 顏色 | 意思 |
+|---|---|
+| 🟢 **綠燈** | 處理中（閃爍）或已完成 |
+| ⚪ **灰燈** | 待命中 |
+| 🟠 **橘燈** | 自動偵測沒有執行，或上次處理被中斷 |
+| 🔴 **紅燈** | 處理失敗，原因會直接寫出來 |
+| 🟧 **橘框** | 處理完成但有提醒，例如檔案太大、印出 token |
+| 🟦 **藍框** | 有變更還沒發佈到網站 |
+
+- 關閉視窗**不影響處理**；再打開：雙擊 `show_progress.bat`。
+- 視窗上的按鈕可以直接預覽大廳、發佈、看最新報告。
+- 每次處理都會在 `reports/` 留一份報告（含封面截圖），`總表.csv` 是所有紀錄。
+- 不想自動跳出：在這個資料夾放一個空的 `no_window.txt`。
 
 ## 說明文字與標籤
 
@@ -93,7 +121,7 @@ projects/
 ## 封面與縮圖
 
 - **換成自己的圖**：把 1920×1080 的 `cover.png`（或 jpg）放進該專案的 `projects` 資料夾，會優先於自動截圖。
-- **重新自動截圖**：刪掉 `cover` 和 `thumb`，再把 build 放進 Inbox 一次。
+- **重新自動截圖**：刪掉 `cover` 和 `thumb`，再把 build 放進 inbox 一次。
 
 ## 預覽與埠號
 
@@ -101,13 +129,13 @@ projects/
 
 ![播放頁，上方有返回大廳與全螢幕按鈕](docs/images/player.webp)
 
-自動偵測沒開時，頁面會出現提示。雙擊 `Preview.bat` 後會自動切換過去。
+自動偵測沒開時，頁面會出現提示。雙擊 `preview.bat` 後會自動切換過去。
 
 ![大廳上方的提示：目前只能瀏覽大廳](docs/images/offline.webp)
 
 ### 開啟 Demo 的方式
 
-編輯 `settings.json` 的 `openDemo`，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 `Publish.bat`。
+編輯 `settings.json` 的 `openDemo`，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 `publish.bat`。
 
 | 設定值 | 點擊「開啟 Demo」或縮圖時 | 上方 header |
 |---|---|---|
@@ -121,7 +149,7 @@ projects/
 
 ## 發佈
 
-在本機確認沒問題後，雙擊 **`Publish.bat`**。它會列出變更，輸入 `Y` 才會 commit 並 push，網站幾分鐘後更新。
+在本機確認沒問題後，雙擊 **`publish.bat`**。它會列出變更，輸入 `Y` 才會 commit 並 push，網站幾分鐘後更新。
 
 ![發佈視窗列出變更並詢問是否發佈](docs/images/publish-window.webp)
 
@@ -130,15 +158,16 @@ projects/
 > [!WARNING]
 > repo 是公開的，推上去就很難真正收回。發佈前請確認說明文字、截圖與 build 裡沒有不該公開的客戶名稱、token 或帳號。
 
-## 更新與移除
+## 覆蓋更新與移除
 
 | 想做的事 | 做法 |
 |---|---|
-| **更新 build** | 用同樣的資料夾名稱再放進 Inbox。標題、說明、標籤和封面都會保留，舊版移到 `Inbox/_old` |
+| **覆蓋更新** | 用同樣的資料夾名稱再放進 inbox，不分大小寫。build 換成新的；標題、說明、標籤和封面都會保留 |
+| **還原上一版** | 覆蓋前的 build 在 `_archive/<名稱>`，放回 inbox 就會換回來。每個 Demo 只留最近一版 |
 | **暫時隱藏** | 把 `demos/<名稱>` 移到別處，設定會留著 |
-| **移除** | 刪除 `projects/<名稱>` 資料夾，build 會自動移到 `Inbox/_old`。已經發佈過的，再執行一次 `Publish.bat`，線上才會移除 |
-| **救回** | 把 `Inbox/_old` 裡的 build 放回 Inbox。說明文字要重新填寫，除非先從資源回收筒還原 `projects/<名稱>` |
-| **釋放空間** | `Inbox/_old` 不會自動清除，確定不需要時可以直接刪除 |
+| **移除** | 刪除 `projects/<名稱>` 資料夾，build 會自動移到 `_archive`。已經發佈過的，再執行一次 `publish.bat`，線上才會移除 |
+| **救回** | 把 `_archive` 裡的 build 放回 inbox。說明文字要重新填寫，除非先從資源回收筒還原 `projects/<名稱>` |
+| **釋放空間** | `_archive`、`processed`、`failed`、`reports`、`logs` 的內容確定不需要時，都可以直接刪除 |
 
 ## 沒有後端怎麼辦
 
@@ -175,31 +204,46 @@ GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB
 
 ## 檔案與移植
 
+![資料夾流程：inbox 到 working 到 demos，失敗的到 failed](docs/images/folders.webp)
+
+**自動化工具用的，只在本機，不會上傳：**
+
+| 資料夾 | 內容 |
+|---|---|
+| `inbox/` | 放新的 build |
+| `working/` | 處理中，請不要動 |
+| `processed/` | 處理完的 zip |
+| `failed/` | 無法處理的內容，原樣保留 |
+| `_archive/` | 被覆蓋或移除的 Demo，每個留最近一版 |
+| `reports/` | 每次處理的報告與 `總表.csv` |
+| `logs/` | 執行紀錄 |
+
+**網站與設定，會上傳：**
+
 | 檔案 | 負責 |
 |---|---|
-| `Inbox/` | 放新的 build，內容不會上傳 |
 | `projects/` | 各專案的設定與圖片，**平常只會改這裡** |
 | `demos/` | 各專案的 Unity build，保持原始輸出 |
 | `settings.json` | 開啟方式、預覽埠號與預設說明文字 |
 | `index.html`、`play.html` | 大廳與播放頁 |
 | `hub/base.css`、`lobby.css` | 樣式。品牌色是 `base.css` 的 `--go` |
-| `tools/` | 自動化工具的程式 |
+| `scripts/` | 自動化工具的程式 |
 
-要用在另一個 repo：複製整個資料夾（不含 `.git`），清空 `demos/`、`projects/`、`Inbox/_old` 和 `Inbox/_state`，再把 `index.html` 裡的網站名稱和 `og:image` 網址改掉。
+要用在另一個 repo：複製整個資料夾（不含 `.git`），清空 `demos/`、`projects/` 和上面只在本機的資料夾，再把 `index.html` 裡的網站名稱和 `og:image` 網址改掉。
 
 ## 疑難排解
 
 <details>
-<summary><b>放進 Inbox 沒有反應</b></summary>
+<summary><b>放進 inbox 沒有反應</b></summary>
 
-確認工作列有「VzDevDemo Inbox 自動偵測」視窗；沒有的話再雙擊一次 `Auto Inbox On.bat`。處理紀錄在 `Inbox/_state/log.txt`。
+雙擊 `show_progress.bat`。顯示「自動偵測沒有執行」就再雙擊一次 `install.bat`；一直顯示「等待檔案就緒」，代表資料夾裡找不到 `index.html` 與 `Build/*.loader.js`。詳細紀錄在 `logs/`。
 
 </details>
 
 <details>
 <summary><b>改了 info.json 但沒有更新</b></summary>
 
-多半是格式有誤，例如少了逗號或引號。自動偵測視窗會指出是哪個檔案，修正前大廳會維持原本的內容，`Publish.bat` 也不會發佈。
+多半是格式有誤，例如少了逗號或引號。`logs/` 裡當天的紀錄會指出是哪個檔案，修正前大廳會維持原本的內容，`publish.bat` 也不會發佈。
 
 </details>
 
@@ -211,7 +255,7 @@ GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB
 </details>
 
 <details>
-<summary><b>處理到一半視窗被關掉</b></summary>
+<summary><b>處理到一半關機或登出</b></summary>
 
 不會遺失，下次啟動時會接著完成。
 
@@ -220,7 +264,7 @@ GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB
 <details>
 <summary><b>顯示「失敗」</b></summary>
 
-通常是資料夾正被檔案總管、Unity 或防毒軟體使用。關閉後雙擊 `Publish.bat` 重試，它會先處理 Inbox。
+通常是資料夾正被檔案總管、Unity 或防毒軟體使用。視窗與報告會寫出原因。內容在 `failed/` 的，修正後放回 `inbox/`；還留在 `inbox/` 的，關閉使用它的程式後雙擊 `process_now.bat`。
 
 </details>
 
@@ -241,7 +285,10 @@ GitHub 不接受超過 100 MB 的單一檔案，Pages 網站總量上限為 1 GB
 <details>
 <summary><b>發佈後還是舊畫面</b></summary>
 
-等幾分鐘後按 Ctrl+F5 重新整理。
+1. 確認已雙擊 `publish.bat` 並輸入 `Y`。
+2. 等約 10 分鐘讓 GitHub Pages 更新，再重新整理。
+
+Unity PWA 範本的 ServiceWorker 會讓瀏覽器一直載入舊版，工具已自動處理：匯入時換成不快取的版本，從大廳開啟時也會清掉舊快取，不需要手動清除瀏覽器資料。
 
 </details>
 

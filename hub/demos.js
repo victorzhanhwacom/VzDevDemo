@@ -2,6 +2,15 @@
 window.VZ_PREVIEW = "http://localhost:8123/VzDevDemo/"; // 雙擊 index.html 時會轉到這裡，埠號在 settings.json
 window.VZ_OPEN = "tab"; // 開啟 Demo 的方式，在 settings.json 的 openDemo
 window.VZ_DEMOS = [
+Object.assign({ id: "ModelCompare", size: "138 MB", cover: "projects/ModelCompare/cover.webp", thumb: "projects/ModelCompare/thumb.webp" }, {
+  "title": "ModelCompare",
+  "summary": "將Revit模型與Blender模型進行比較，並提供差異分析與視覺化呈現。",
+  "tags": ["Model", "Revit"],
+  "graphics": "WebGPU / WebGL 2",
+  "order": 3,
+  "updated": "2026-12-31",
+  "mockApi": {}
+}),
 Object.assign({ id: "DCIM_TransGloble", size: "42 MB", cover: "projects/DCIM_TransGloble/cover.webp", thumb: "projects/DCIM_TransGloble/thumb.webp" }, {
   "title": "全球人壽DCIM",
   "summary": "資料中心機房 3D 監控場景。俯瞰整層機櫃、管線與隔間，並從側欄切換電力、溫濕度、空調、消防、監視器與門禁。",
