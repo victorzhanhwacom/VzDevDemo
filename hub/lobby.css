@@ -1,7 +1,7 @@
 .wrap{position:relative;min-height:100svh;display:flex;flex-direction:column;padding:0 clamp(1.25rem,4.2vw,6rem) 3.5rem}
 /* 舞台：目前選到的 Demo 大圖，兩層 img 交叉淡入 */
 .stage{position:absolute;inset:0 0 auto;height:100svh;overflow:hidden;background:#0a0d14}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:0;transition:opacity .45s}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;opacity:0;transition:opacity .9s}
 .stage img.on{opacity:1}
 .stage::after{content:"";position:absolute;inset:0;background:
  linear-gradient(to top,#000 4%,rgba(0,0,0,.86) 27%,rgba(0,0,0,.28) 60%,transparent 78%),

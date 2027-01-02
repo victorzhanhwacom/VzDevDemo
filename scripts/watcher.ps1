@@ -63,6 +63,11 @@ try {
         if ($problem -and $problem -ne $lastProblem) { Warn $problem }
         $lastProblem = $problem
         $resume = $leftover -or @(Get-ChildItem -LiteralPath $Pending -File).Count -gt 0
+        # 封面被刪掉：稍等一下再確認，可能是正要換成自己的圖
+        if (-not $resume -and @(Get-MissingCovers).Count) {
+            Start-Sleep -Seconds 3
+            $resume = @(Get-MissingCovers).Count -gt 0
+        }
         # 連續兩次檢查都沒有變化，才算複製完成；處理失敗的同一批內容不會一直重試
         if ($now -and $now -ne $tried) {
             Start-Sleep -Seconds 6

@@ -215,6 +215,18 @@ function Get-OpenMode {
     if ('tab', 'window' -contains $mode) { $mode } else { 'same' }
 }
 
+function Get-MotionJs {
+    # settings.json 的 background：大廳背景推鏡的幅度、秒數與方向；沒有設定或無效時用預設值
+    try { $bg = (Read-Settings).background } catch { $bg = $null }
+    $pick = {
+        param($value, $default, $min, $max)
+        try { $n = if ($null -eq $value) { [double]$default } else { [double]$value } } catch { $n = [double]$default }
+        ([Math]::Min([double]$max, [Math]::Max([double]$min, $n))).ToString([Globalization.CultureInfo]::InvariantCulture)
+    }
+    $way = $(if ("$($bg.direction)".Trim() -eq 'fixed') { 'fixed' } else { 'random' })
+    "{ zoom: $(& $pick $bg.zoom 9 0 30), seconds: $(& $pick $bg.seconds 24 5 120), direction: `"$way`" }"
+}
+
 function Get-SitePrefix { '/' + (ConvertTo-Id (Split-Path $Root -Leaf)) + '/' }   # 與 GitHub Pages 的子路徑相同
 
 function Get-PreviewUrl { "http://localhost:$(Get-PreviewPort)$(Get-SitePrefix)" }
@@ -227,6 +239,22 @@ function Test-Preview($url) {
 function Find-Image($dir, $name) {
     # 自己放的 png / jpg 優先於自動截圖的 webp
     foreach ($ext in 'png', 'jpg', 'jpeg', 'webp') { if (Test-Path -LiteralPath (Join-Path $dir "$name.$ext")) { return "$name.$ext" } }
+}
+
+function Get-NoShotFile($id) { Join-Path $State "noshot-$id.txt" }
+
+function Get-MissingCovers([switch]$Retry) {
+    # 封面被刪掉的 Demo。上次截圖失敗的先略過，避免一直重試；-Retry 會再試一次
+    foreach ($d in @(Get-ChildItem -LiteralPath $Projects -Directory -ErrorAction SilentlyContinue)) {
+        $failed = Get-NoShotFile $d.Name
+        if (Find-Image $d.FullName 'cover') {
+            if (Test-Path -LiteralPath $failed) { Remove-Item -LiteralPath $failed -ErrorAction SilentlyContinue }
+            continue
+        }
+        if (-not (Test-Path -LiteralPath (Get-InfoPath $d.Name))) { continue }   # 整個專案正在移除
+        if (-not (Test-Build (Join-Path $Demos $d.Name))) { continue }
+        if ($Retry -or -not (Test-Path -LiteralPath $failed)) { $d.Name }
+    }
 }
 
 function Remove-Deleted {
@@ -282,6 +310,7 @@ function Update-Site {
     $js = "// 自動產生，請勿修改。要改標題、說明、標籤或順序，請編輯 projects/<名稱>/info.json`n" +
         "window.VZ_PREVIEW = `"$(Get-PreviewUrl)`"; // 雙擊 index.html 時會轉到這裡，埠號在 settings.json`n" +
         "window.VZ_OPEN = `"$(Get-OpenMode)`"; // 開啟 Demo 的方式，在 settings.json 的 openDemo`n" +
+        "window.VZ_MOTION = $(Get-MotionJs); // 大廳背景推鏡，在 settings.json 的 background`n" +
         "window.VZ_DEMOS = [`n" + (($sorted | ForEach-Object { $_.Js }) -join ",`n") + "`n];`n"
     $before = ''
     if (Test-Path -LiteralPath $ListJs) { $before = [IO.File]::ReadAllText($ListJs) }

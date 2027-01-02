@@ -107,6 +107,7 @@ projects/
 {
   "previewPort": 8123,
   "openDemo": "same",
+  "background": { "zoom": 9, "seconds": 24, "direction": "random" },
   "defaults": {
     "summary": "以 3D 數位孿生呈現的機房管理平台。…",
     "tags": ["DCIM", "數位孿生", "機房管理"],
@@ -121,7 +122,8 @@ projects/
 ## 封面與縮圖
 
 - **換成自己的圖**：把 1920×1080 的 `cover.png`（或 jpg）放進該專案的 `projects` 資料夾，會優先於自動截圖。
-- **重新自動截圖**：刪掉 `cover` 和 `thumb`，再把 build 放進 inbox 一次。
+- **重新自動截圖**：刪掉 `projects/<名稱>` 裡的 `cover`（`thumb` 可以一起刪），工具會用現有的 build 重新截圖，約 30 秒到 4 分鐘，不用再放 inbox。沒有開自動偵測時，刪掉後雙擊 `process_now.bat`。
+- 覆蓋更新 build 時會沿用現有封面。畫面有變的話，更新完再刪掉 `cover` 就會重拍。
 
 ## 預覽與埠號
 
@@ -142,6 +144,20 @@ projects/
 | `"same"` | 在目前頁面開啟（預設） | 顯示 |
 | `"tab"` | 開新分頁 | 不顯示 |
 | `"window"` | 開獨立的新視窗；被瀏覽器阻擋時改開新分頁 | 不顯示 |
+
+### 背景動態效果
+
+大廳背景會緩慢推近再退回，像攝影機在場景裡滑行。編輯 `settings.json` 的 `background`，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 `publish.bat`。
+
+![左：起點，右：推近後](docs/images/motion.webp)
+
+| 設定 | 作用 | 範圍 | 預設 |
+|---|---|---|---|
+| `zoom` | 放大幅度（%）。`0` 就是關閉 | 0 到 30 | 9 |
+| `seconds` | 推近一次的秒數，越大越慢 | 5 到 120 | 24 |
+| `direction` | `"random"` 每次推近都換方向；`"fixed"` 固定往左 | | `"random"` |
+
+系統開啟「減少動態效果」的使用者會看到靜止的背景。
 
 ### 更換埠號
 

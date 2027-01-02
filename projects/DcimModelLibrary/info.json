@@ -1,0 +1,9 @@
+{
+  "title": "DCIM 模型庫",
+  "summary": "機櫃、上架設備與機房設施的 3D 模型目錄。用型號或廠牌搜尋，直接在瀏覽器裡旋轉、開門、量尺寸。",
+  "tags": ["DCIM", "3D 模型"],
+  "graphics": "WebGL 2",
+  "order": 4,
+  "updated": "2027-01-02",
+  "mockApi": {}
+}

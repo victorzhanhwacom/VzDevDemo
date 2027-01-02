@@ -28,6 +28,30 @@
   const cards = new Map();
   let current, front = 0, timer;
 
+  // 背景緩慢推鏡：只動 transform，交給 GPU 合成，沒有逐幀 JS。幅度、秒數與方向在 settings.json 的 background
+  const motion = window.VZ_MOTION || { zoom: 9, seconds: 24, direction: "random" };
+  let angle = Math.PI; // 往左
+  const still = matchMedia("(prefers-reduced-motion:reduce)");
+  const stop = img => { img.drift?.cancel(); img.drift = null; };
+  function drift(img) {
+    stop(img);
+    const z = motion.zoom;
+    if (!z || still.matches) return;
+    // 隨機時與上次至少差 90 度，看得出變化
+    const random = motion.direction !== "fixed";
+    if (random) angle += Math.PI * (.5 + Math.random());
+    // 放大後每邊多出 zoom 的一半，橫移量比它小，邊緣不會露出來
+    const x = Math.cos(angle) * z * .37, y = Math.sin(angle) * z * .37;
+    img.drift = img.animate(
+      { transform: ["none", `translate(${x}%,${y}%) scale(${1 + z / 100})`] },
+      { duration: motion.seconds * 1000, iterations: random ? 2 : Infinity, direction: "alternate", easing: "ease-in-out" });
+    // 推近再退回原位後，換個方向接著走
+    if (random) img.drift.onfinish = () => drift(img);
+  }
+  // 淡出結束的那層停止動畫
+  for (const img of layers) img.ontransitionend = () => { if (!img.classList.contains("on")) stop(img); };
+  still.onchange = () => still.matches ? [...layers].forEach(stop) : current?.cover && drift(layers[front]);
+
   function select(d) {
     clearTimeout(timer);
     if (d === current) return;
@@ -46,7 +70,7 @@
     const show = ok => {
       if (current !== d) return;
       layers[front].classList.remove("on");
-      if (ok) { front = 1 - front; layers[front].src = d.cover; layers[front].classList.add("on"); }
+      if (ok) { front = 1 - front; layers[front].src = d.cover; drift(layers[front]); layers[front].classList.add("on"); }
     };
     if (!d.cover) return show(false);
     const img = new Image();

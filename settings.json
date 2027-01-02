@@ -8,6 +8,16 @@
   //   "window"  開獨立的新視窗，不顯示 header（被瀏覽器阻擋時改開新分頁）
   "openDemo": "tab",
 
+  // 大廳背景的緩慢推鏡效果
+  //   zoom      放大幅度（%），0 到 30；0 就是關閉，背景靜止
+  //   seconds   推近一次的秒數，5 到 120；越大越慢
+  //   direction "random" 每次推近都換方向；"fixed" 固定往左
+  "background": {
+    "zoom": 9,
+    "seconds": 10,
+    "direction": "random"
+  },
+
   // 新增 Demo 時自動填入的內容，改了只影響之後新增的 Demo
   "defaults": {
     // 說明文字

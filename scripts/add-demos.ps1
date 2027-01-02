@@ -41,7 +41,7 @@ function Close-Job($failure = '') {
         $t += "| 完成時間 | $($j.end)，共 $($j.seconds) 秒 |"
         if ($j.size) { $t += "| 大小 | $(if ($j.before) { "$($j.before) → " })$($j.size) |" }
         if ($j.cover) { $t += "| 封面 | $($j.cover) |" }
-        if ($failure) { $t += '', '## 失敗原因', '', $failure, '', '修正後把內容放回 `inbox` 就會重新處理。' }
+        if ($failure) { $t += '', '## 失敗原因', '', $failure, '', $(if ($j.verb -eq '重新截圖') { '要再試一次，請雙擊 `process_now.bat`。' } else { '修正後把內容放回 `inbox` 就會重新處理。' }) }
         if ($j.notes.Count) { $t += '', '## 提醒', ''; $t += @($j.notes | ForEach-Object { "- $_" }) }
         if (@($j.apis).Count) { $t += '', '## 靜態 API', '', '試跑時 Demo 呼叫了這些路徑，已設定回傳 `{}`，可在 `info.json` 的 `mockApi` 補上資料：', ''; $t += @($j.apis | ForEach-Object { "- ``$_``" }) }
         if (-not $failure) {
@@ -202,6 +202,11 @@ function Add-Demo($dir, $folder) {
     Complete-Demo $id $title
 }
 
+function Set-NoShot($id) {
+    # 沒有拍到封面就記下來，不要一直重試。封面出現後由 Get-MissingCovers 清除
+    if (-not (Find-Image (Join-Path $Projects $id) 'cover')) { try { [IO.File]::WriteAllText((Get-NoShotFile $id), '', $Utf8) } catch { } }
+}
+
 # ---------- 登錄、試跑、補上封面與 API ----------
 function Complete-Demo($id, $title) {
     $target = Join-Path $Demos $id
@@ -244,6 +249,7 @@ function Complete-Demo($id, $title) {
         $script:Job.cover = '已自動截圖'
     }
 
+    Set-NoShot $id
     if ($script:Job.cover) { Say "    封面  $($script:Job.cover)" }
     Set-Step 96 '整理設定'
 
@@ -305,7 +311,7 @@ try { Import-Helper; [HubConsole]::DisableQuickEdit() } catch { }
 
 Say ''
 Say "  $SiteName" 'White'
-$done = @(); $bad = @()
+$done = @(); $bad = @(); $shot = @()
 
 function Invoke-Step($name, $dir, [scriptblock]$body) {
     # 執行一個項目。失敗時把還留在 working 的內容移到 failed，不影響其他項目
@@ -323,6 +329,31 @@ function Invoke-Step($name, $dir, [scriptblock]$body) {
     $id = $script:Job.id
     Close-Job $failure
     if ($failure) { $script:bad += $name } else { $script:done += $id }
+}
+
+function Update-Cover($id) {
+    # 封面被刪掉時，用現有的 build 重新截圖。不動 build、說明文字與更新日期
+    $folder = Join-Path $Projects $id
+    $tmpCover = Join-Path ([IO.Path]::GetTempPath()) 'vzhub-cover.webp'
+    $tmpThumb = Join-Path ([IO.Path]::GetTempPath()) 'vzhub-thumb.webp'
+    Say '    試跑並截圖，約需 30 秒到 4 分鐘'
+    Set-Step 18 '試跑 Demo'
+    try {
+        $run = Test-Demo $id $tmpCover $tmpThumb
+        if (-not (Test-Path -LiteralPath (Get-InfoPath $id))) { throw '專案已經移除，不需要截圖。' }
+        if (Find-Image $folder 'cover') { $script:Job.cover = '使用你提供的圖片' }   # 截圖期間自己放了圖
+        elseif ($run -and $run.Ready) {
+            Copy-Item -LiteralPath $tmpThumb (Join-Path $folder 'thumb.webp') -Force
+            Copy-Item -LiteralPath $tmpCover (Join-Path $folder 'cover.webp') -Force
+            $script:Job.cover = '已重新截圖'
+        }
+        else { throw 'Demo 沒有載入完成，無法截圖。請從大廳開啟確認，或自己放一張 cover.png。' }
+    }
+    finally { Set-NoShot $id }
+    Update-Site | ForEach-Object { Warn $_ }
+    $script:Job.size = Get-SizeText (Join-Path $Demos $id)
+    Set-Step 100 '完成'
+    Say "    封面  $($script:Job.cover)" 'Green'
 }
 
 # 上次中斷時留下的內容：已就位的接著完成，還沒開始的放回 inbox
@@ -403,6 +434,14 @@ foreach ($item in $items) {
     }
 }
 
+# 封面被刪掉的 Demo 重新截圖。手動執行 process_now.bat 時，上次失敗的也會再試
+foreach ($id in @(Get-MissingCovers -Retry:(-not $Auto -and -not $Publish))) {
+    Say ''
+    Say "  重新截圖  $id" 'Green'
+    Invoke-Step $id '' { $script:Job.id = $id; $script:Job.verb = '重新截圖'; Update-Cover $id }
+    if ($done -contains $id) { $shot += $id }
+}
+
 Say ''
 $problems = @(Update-Site)
 $problems | ForEach-Object { Say "  $_" 'Red' }
@@ -418,6 +457,7 @@ elseif ($done.Count) { Say '  確認後雙擊 publish.bat 發佈到網站。' }
 Exit-Lock $work
 if ($Auto -and ($done.Count -or $bad.Count)) {
     $text = "$($done -join '、') 已加入大廳。確認後雙擊 publish.bat 發佈。"
+    if ($shot.Count -and $shot.Count -eq $done.Count) { $text = "$($shot -join '、') 已重新截圖。確認後雙擊 publish.bat 發佈。" }
     if ($bad.Count) { $text = "$($bad -join '、') 處理失敗，原因請看 reports 裡的報告。" }
     try { & (Join-Path $PSScriptRoot 'notify.ps1') $text } catch { }
 }

@@ -155,7 +155,8 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <figure><img src="images/lobby.webp" alt="大廳首頁，滿版大圖與下方縮圖列" width="1600" height="900" loading="lazy"><figcaption>封面會同時用在滿版大圖和下方縮圖。滑鼠移到縮圖上，大圖會跟著切換。</figcaption></figure>
 <ul>
 <li><b>換成自己的圖：</b>把 1920×1080 的 <code>cover.png</code>（或 jpg）放進該專案的 <code>projects</code> 資料夾，會優先於自動截圖。</li>
-<li><b>重新自動截圖：</b>刪掉 <code>cover</code> 和 <code>thumb</code>，再把 build 放進 inbox 一次。</li>
+<li><b>重新自動截圖：</b>刪掉 <code>projects/名稱</code> 裡的 <code>cover</code>（<code>thumb</code> 可以一起刪），工具會用現有的 build 重新截圖，約 30 秒到 4 分鐘，不用再放 inbox。沒有開自動偵測時，刪掉後雙擊 <code>process_now.bat</code>。</li>
+<li><b>覆蓋更新 build 時</b>會沿用現有封面。畫面有變的話，更新完再刪掉 <code>cover</code> 就會重拍。</li>
 </ul>
 </section>
 <section id="preview"><h2>預覽與埠號</h2>
@@ -171,6 +172,16 @@ details{border-bottom:1px solid var(--line)}summary{padding:1rem 0;font-weight:6
 <tr><td><code>"tab"</code></td><td>開新分頁</td><td>不顯示</td></tr>
 <tr><td><code>"window"</code></td><td>開獨立的新視窗；被瀏覽器阻擋時改開新分頁</td><td>不顯示</td></tr>
 </table>
+<h3>背景動態效果</h3>
+<p>大廳背景會緩慢推近再退回，像攝影機在場景裡滑行。編輯 <code>settings.json</code> 的 <code>background</code>，存檔後重新整理大廳即可。要讓線上版也套用，再執行一次 <code>publish.bat</code>。</p>
+<figure><img src="images/motion.webp" alt="左邊是推鏡起點，右邊是推近後的畫面" width="1600" height="450" loading="lazy"></figure>
+<table>
+<tr><th>設定</th><th>作用</th><th>範圍</th><th>預設</th></tr>
+<tr><td><code>zoom</code></td><td>放大幅度（%）。<code>0</code> 就是關閉</td><td>0 到 30</td><td>9</td></tr>
+<tr><td><code>seconds</code></td><td>推近一次的秒數，越大越慢</td><td>5 到 120</td><td>24</td></tr>
+<tr><td><code>direction</code></td><td><code>"random"</code> 每次推近都換方向；<code>"fixed"</code> 固定往左</td><td></td><td><code>"random"</code></td></tr>
+</table>
+<p>系統開啟「減少動態效果」的使用者會看到靜止的背景。</p>
 <h3>更換埠號</h3>
 <p>編輯根目錄的 <code>settings.json</code>，可用 1024 到 65535，存檔後自動生效：</p>
 <pre><code><i>"previewPort"</i>: 8123</code></pre>
